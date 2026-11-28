@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name        Login Ameba Count + AD Check
+// @name        Login Ameba Count
 // @namespace        http://tampermonkey.net/
 // @version        1.2
 // @description        ブログページでログイン・アウト状況のカウンター＋ADダイアログ観測
