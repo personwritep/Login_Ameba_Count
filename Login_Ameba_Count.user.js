@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Login Ameba Count + AD Check
 // @namespace        http://tampermonkey.net/
-// @version        1.1
+// @version        1.2
 // @description        ブログページでログイン・アウト状況のカウンター＋ADダイアログ観測
 // @author        Ameba Blog User
 // @match        https://ameblo.jp/*
@@ -44,7 +44,7 @@ function main(){
 
 
     function clear_disp(){
-        let topics=document.querySelector('._38cuTj6i');
+        let topics=document.querySelector('._MIZ7C7Jp');
         if(topics){
             topics.style.background="#fff";
             if(topics.querySelector('#lac')){
@@ -53,8 +53,8 @@ function main(){
 
 
     function ad_check(){
-        let b_ad=document.querySelector('#rise-interstitial-area');
-        let topics=document.querySelector('._38cuTj6i');
+        let b_ad=document.querySelector('#rise-interstitial-area'); // ⛔
+        let topics=document.querySelector('._MIZ7C7Jp');
         if(topics){
             if(b_ad){
                 let disp=0; // 実際にAD表示「1」
@@ -80,7 +80,7 @@ function main(){
         if(LAC!=0){
             let LAC_data=LAC.split('　');
 
-            let login_user=document.querySelector('._cYUCZzXl');
+            let login_user=document.querySelector('button[class="_ZI4Sx+Pb"]');
             if(login_user){ // ログインを確認
                 LAC_data[0]=LAC_data[0]/1+1;
                 LAC=LAC_data[0]+'　'+LAC_data[1];
@@ -93,14 +93,14 @@ function main(){
                     let y_pos=document.documentElement.scrollTop
                     sessionStorage.setItem('LA_pos', y_pos); // 現在のスクロール位置を記録
 
-                    let sw=document.querySelector('._fbyAvla9 > a');
+                    let sw=document.querySelector('._goyQ2f6w > a');
                     if(sw){
                         sw.click(); } // ログインボタンを押す（結果はリロード）
                 }}
         } // if(LAC!=0)
 
 
-        let topics=document.querySelector('._38cuTj6i');
+        let topics=document.querySelector('._MIZ7C7Jp');
         if(topics){ //「*️⃣」ボタンを表示
             let sw=
                 '<div id="lac"><div id="lac_sw">*️⃣</div>'+
@@ -109,15 +109,16 @@ function main(){
                 '<style>'+
                 '#lac { position: relative; z-index: 1; user-select: none; display: flex; } '+
                 '#lac_sw { font-size: 27px; line-height: 32px; margin: 4px 10px 0 0; } '+
-                '#lac_disp { font: normal 16px/35px Meiryo; text-align: left; padding: 2px 12px 0; '+
+                '#lac_disp { position: absolute; top: -2px; left: 46px; '+
+                'font: normal 16px/35px Meiryo; text-align: left; padding: 4px 12px 2px; '+
                 'width: 240px; height: 33px; overflow: hidden; border: 1px solid #009688; '+
                 'color: #000; background: #eff5ff; box-shadow: 2px 2px 6px #00000050; } '+
                 '#lac_reset { position: absolute; right: 12px; font: normal 16px/21px Meiryo; '+
-                '-webkit-appearance: button; padding: 2px 6px 0; border: revert; top: 5px; } '+
+                '-webkit-appearance: button; padding: 3px 6px 1px; border: revert; top: 5px; } '+
                 '</style></div>';
 
-            if(!topics.querySelector('#lac')){
-                topics.insertAdjacentHTML('afterbegin', sw); }
+            if(!document.querySelector('#lac')){
+                topics.insertAdjacentHTML('beforebegin', sw); }
 
             let lac=document.querySelector('#lac');
             let lac_disp;
@@ -127,11 +128,12 @@ function main(){
                     lac_disp.style.display='none'; }}
 
 
-            let lac_sw=topics.querySelector('#lac_sw');
+            let lac_sw=document.querySelector('#lac_sw');
             if(lac_sw){
                 lac_sw.onclick=(event)=>{
                     event.preventDefault();
                     disp_panel(lac); }}
+
         } // if(topics)
 
     } // check_login()
@@ -142,11 +144,9 @@ function main(){
         let lac_disp=lac.querySelector('#lac_disp');
         if(lac_disp){
             if(lac_disp.style.display=='none'){
-                lac_disp.style.display='block';
-                lac.style.marginRight='-266px'; }
+                lac_disp.style.display='block'; }
             else{
-                lac_disp.style.display='none';
-                lac.style.marginRight='0'; }}
+                lac_disp.style.display='none'; }}
 
 
         let lac_span=lac.querySelector('span');
